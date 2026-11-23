@@ -3,10 +3,183 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:local="clr-namespace:HotelProj"
+        xmlns:sys="clr-namespace:System;assembly=mscorlib"
         mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
-    <Grid>
+        Title="HotelProj - Панель управления" Height="1080" Width="1920"
+        WindowStartupLocation="CenterScreen"
+        Background="#F4F6F9" FontFamily="Segoe UI">
 
+    <Window.Resources>
+       
+        <Style x:Key="MenuButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="#B0BEC5"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="20,15"/>
+            <Setter Property="HorizontalContentAlignment" Value="Left"/>
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#34495E"/>
+                    <Setter Property="Foreground" Value="White"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+    
+        <DropShadowEffect x:Key="CardShadow" Color="#000000" Opacity="0.08" BlurRadius="15" ShadowDepth="3"/>
+
+        
+        <Style x:Key="StatCardStyle" TargetType="Border">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="CornerRadius" Value="10"/>
+            <Setter Property="Effect" Value="{StaticResource CardShadow}"/>
+        </Style>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+           
+            <ColumnDefinition Width="260"/>
+            
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+ 
+        <Border Grid.Column="0" Background="#2C3E50">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="100"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="80"/>
+                </Grid.RowDefinitions>
+
+                <StackPanel Grid.Row="0" VerticalAlignment="Center" HorizontalAlignment="Center">
+                    <TextBlock Text="Ваш отель" Foreground="White" FontSize="24" FontWeight="Bold"/>
+                    
+                </StackPanel>
+
+                <StackPanel Grid.Row="1" Margin="0,20,0,0">
+                    <Button Content="Дашборд" Style="{StaticResource MenuButtonStyle}" Background="#34495E" Foreground="White"/>
+                    <Button Content="Номера" Style="{StaticResource MenuButtonStyle}"/>
+                    <Button Content="Бронирования" Style="{StaticResource MenuButtonStyle}"/>
+                    <Button Content="Гости" Style="{StaticResource MenuButtonStyle}"/>
+                    <Button Content="Платежи" Style="{StaticResource MenuButtonStyle}"/>
+                    <Button Content="Настройки" Style="{StaticResource MenuButtonStyle}" Margin="0,40,0,0"/>
+                    <Button x:Name="BtnManageUsers" Content="Сотрудники" Style="{StaticResource MenuButtonStyle}" Click="BtnManageUsers_Click"/>
+                </StackPanel>
+
+              
+                <Button Grid.Row="2" Content="Выйти" Style="{StaticResource MenuButtonStyle}" Margin="10" Click="BtnLogout_Click"/>
+            </Grid>
+        </Border>
+
+      
+        <Grid Grid.Column="1" Margin="30">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+               
+                <RowDefinition Height="Auto"/>
+            
+                <RowDefinition Height="*"/>
+             
+            </Grid.RowDefinitions>
+
+        
+            <Grid Grid.Row="0" Margin="0,0,0,30">
+                <StackPanel HorizontalAlignment="Left">
+                    <TextBlock Text="Обзор отеля" FontSize="32" FontWeight="SemiBold" Foreground="#2C3E50"/>
+                    <TextBlock Text="Добро пожаловать, Администратор" FontSize="14" Foreground="#7F8C8D" Margin="0,5,0,0"/>
+                </StackPanel>
+
+                <StackPanel HorizontalAlignment="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                    <TextBlock Text="Сегодня: " Foreground="#7F8C8D" FontSize="14" VerticalAlignment="Center"/>
+                    <TextBlock Text="{Binding Source={x:Static sys:DateTime.Now}, StringFormat={}{0:dd MMMM yyyy}}" FontSize="14" FontWeight="Bold" Foreground="#2C3E50" VerticalAlignment="Center" Margin="5,0,20,0"/>
+                    <Border Background="White" CornerRadius="20" Width="40" Height="40" Effect="{StaticResource CardShadow}">
+                        <TextBlock Text="A" HorizontalAlignment="Center" VerticalAlignment="Center" FontWeight="Bold" Foreground="#2C3E50"/>
+                    </Border>
+                </StackPanel>
+            </Grid>
+
+          
+            <UniformGrid Grid.Row="1" Columns="4" Margin="0,0,0,30">
+                <Border Style="{StaticResource StatCardStyle}" Margin="0,0,15,0" Padding="20">
+                    <StackPanel>
+                        <TextBlock Text="Свободные номера" Foreground="#7F8C8D" FontSize="14"/>
+                        <TextBlock Text="45 / 60" FontSize="28" FontWeight="Bold" Foreground="#2C3E50" Margin="0,10,0,0"/>
+                        <TextBlock Text="↑ 5 с утра" Foreground="#27AE60" FontSize="12" Margin="0,5,0,0"/>
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource StatCardStyle}" Margin="5,0,10,0" Padding="20">
+                    <StackPanel>
+                        <TextBlock Text="Заезды сегодня" Foreground="#7F8C8D" FontSize="14"/>
+                        <TextBlock Text="12" FontSize="28" FontWeight="Bold" Foreground="#2C3E50" Margin="0,10,0,0"/>
+                        <TextBlock Text="Ожидается" Foreground="#F39C12" FontSize="12" Margin="0,5,0,0"/>
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource StatCardStyle}" Margin="10,0,5,0" Padding="20">
+                    <StackPanel>
+                        <TextBlock Text="Выезды сегодня" Foreground="#7F8C8D" FontSize="14"/>
+                        <TextBlock Text="8" FontSize="28" FontWeight="Bold" Foreground="#2C3E50" Margin="0,10,0,0"/>
+                        <TextBlock Text="До 12:00" Foreground="#E74C3C" FontSize="12" Margin="0,5,0,0"/>
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource StatCardStyle}" Margin="15,0,0,0" Padding="20">
+                    <StackPanel>
+                        <TextBlock Text="Выручка за день" Foreground="#7F8C8D" FontSize="14"/>
+                        <TextBlock Text="45,200 ₽" FontSize="28" FontWeight="Bold" Foreground="#27AE60" Margin="0,10,0,0"/>
+                        <TextBlock Text="↑ 12% к вчера" Foreground="#27AE60" FontSize="12" Margin="0,5,0,0"/>
+                    </StackPanel>
+                </Border>
+            </UniformGrid>
+
+          
+            <Border Grid.Row="2" Style="{StaticResource StatCardStyle}">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="60"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <Border Grid.Row="0" Background="#F8F9FA" CornerRadius="10,10,0,0" BorderBrush="#E0E0E0" BorderThickness="0,0,0,1">
+                        <Grid Margin="20,0">
+                            <TextBlock Text="Текущие бронирования" FontSize="18" FontWeight="SemiBold" Foreground="#2C3E50" VerticalAlignment="Center"/>
+                            <Button Content="+ Новое бронирование" HorizontalAlignment="Right" VerticalAlignment="Center" 
+                                    Background="#3498DB" Foreground="White" BorderThickness="0" Padding="15,8" Cursor="Hand">
+                                <Button.Resources>
+                                    <Style TargetType="Border">
+                                        <Setter Property="CornerRadius" Value="5"/>
+                                    </Style>
+                                </Button.Resources>
+                            </Button>
+                        </Grid>
+                    </Border>
+
+                    <DataGrid Grid.Row="1" AutoGenerateColumns="False" CanUserAddRows="False" 
+                              Background="Transparent" BorderThickness="0" 
+                              HeadersVisibility="Column" GridLinesVisibility="Horizontal" 
+                              HorizontalGridLinesBrush="#E0E0E0" RowBackground="White" AlternatingRowBackground="#F8F9FA">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Гость" Binding="{Binding GuestName}" Width="2*"/>
+                            <DataGridTextColumn Header="Номер" Binding="{Binding RoomNumber}" Width="1*"/>
+                            <DataGridTextColumn Header="Дата заезда" Binding="{Binding CheckInDate, StringFormat=\{0:dd.MM.yyyy\}}" Width="1.5*"/>
+                            <DataGridTextColumn Header="Дата выезда" Binding="{Binding CheckOutDate, StringFormat=\{0:dd.MM.yyyy\}}" Width="1.5*"/>
+                            <DataGridTextColumn Header="Статус" Binding="{Binding Status}" Width="1.5*"/>
+                            <DataGridTextColumn Header="Сумма" Binding="{Binding TotalPrice, StringFormat=\{0:C\}}" Width="1.5*"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </Border>
+        </Grid>
     </Grid>
 </Window>

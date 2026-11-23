@@ -1,17 +1,37 @@
-﻿using HotelProj.Persistence;
-using Microsoft.EntityFrameworkCore;
-using System.Windows;
+﻿using System.Windows;
+using HotelProj.Persistence;
+using HotelProj.Entities;
+using HotelProj.Enums;
+using System.Linq;
 
-namespace HotelProj;
-
-public partial class App : Application
+namespace HotelProj
 {
-    protected override void OnStartup(StartupEventArgs e)
+    public partial class App : Application
     {
-        base.OnStartup(e);
-        using (var db = new HotelDbContext())
+        protected override void OnStartup(StartupEventArgs e)
         {
-            db.Database.Migrate();
+            base.OnStartup(e);
+
+            using (var db = new HotelDbContext())
+            {
+                db.Database.EnsureCreated();
+                if (!db.Users.Any())
+                {
+                   
+                    db.Users.Add(new User
+                    {
+                        Login = "admin",
+                        Password = "123",
+                        FullName = "Главный Администратор",
+                        Role = UserRole.Admin 
+                    });
+                    db.SaveChanges();
+                }
+            }
+
+            var loginWindow = new LoginWindow();
+            Application.Current.MainWindow = loginWindow;
+            loginWindow.Show();
         }
     }
 }

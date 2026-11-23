@@ -1,24 +1,46 @@
-﻿using System.Text;
-using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
-using System.Windows.Shapes;
+﻿using System.Windows;
+using HotelProj.Persistence;
+using HotelProj.Enums;
 
 namespace HotelProj
 {
-    /// <summary>
-    /// Interaction logic for MainWindow.xaml
-    /// </summary>
     public partial class MainWindow : Window
     {
         public MainWindow()
         {
             InitializeComponent();
+
+            using (var db = new HotelDbContext())
+            {
+                db.Database.EnsureCreated();
+            }
+            
+
+           
+            if (AppSession.CurrentUser == null || AppSession.CurrentUser.Role != UserRole.Admin)
+            {
+                BtnManageUsers.Visibility = Visibility.Collapsed;
+            }
+            else
+            {
+               
+                BtnManageUsers.Visibility = Visibility.Visible;
+            }
+        }
+
+        private void BtnManageUsers_Click(object sender, RoutedEventArgs e)
+        {
+            var userWindow = new ManageUsersWindow();
+            userWindow.Owner = this;
+            userWindow.ShowDialog();
+        }
+
+        private void BtnLogout_Click(object sender, RoutedEventArgs e)
+        {
+            var loginWindow = new LoginWindow();
+            Application.Current.MainWindow = loginWindow;
+            loginWindow.Show();
+            this.Close();
         }
     }
 }
