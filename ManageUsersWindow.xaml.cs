@@ -19,30 +19,31 @@ namespace HotelProj
         {
             using (var db = new HotelDbContext())
             {
-               
+          
                 GridUsers.ItemsSource = db.Users.ToList();
             }
         }
 
         private void BtnAddUser_Click(object sender, RoutedEventArgs e)
         {
-           
-            if (string.IsNullOrWhiteSpace(TxtNewLogin.Text) || string.IsNullOrWhiteSpace(TxtNewPassword.Text) || string.IsNullOrWhiteSpace(TxtNewFullName.Text))
+        
+            if (string.IsNullOrWhiteSpace(TxtNewLogin.Text) ||
+                string.IsNullOrWhiteSpace(TxtNewPassword.Text) ||
+                string.IsNullOrWhiteSpace(TxtNewFullName.Text))
             {
-                MessageBox.Show("Заполните все поля!", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Warning);
+                MessageBox.Show("Заполните все поля (Логин, Пароль, ФИО)!", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Warning);
                 return;
             }
 
             using (var db = new HotelDbContext())
             {
                 
-                if (db.Users.Any(u => u.Login == TxtNewLogin.Text))
+                if (db.Users.Any(u => u.Login == TxtNewLogin.Text.Trim()))
                 {
                     MessageBox.Show("Пользователь с таким логином уже существует!", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Warning);
                     return;
                 }
 
-               
                 string roleStr = (CmbRole.SelectedItem as ComboBoxItem)?.Content.ToString();
                 UserRole role = roleStr == "Admin" ? UserRole.Admin : UserRole.Receptionist;
 
@@ -68,11 +69,10 @@ namespace HotelProj
 
         private void BtnDeleteUser_Click(object sender, RoutedEventArgs e)
         {
-           
             if (sender is Button btn && btn.Tag is int userId)
             {
-                
-                if (userId == AppSession.CurrentUser.Id)
+               
+                if (AppSession.CurrentUser != null && userId == AppSession.CurrentUser.Id)
                 {
                     MessageBox.Show("Вы не можете удалить свою учетную запись!", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Warning);
                     return;

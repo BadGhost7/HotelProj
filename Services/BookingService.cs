@@ -11,7 +11,7 @@ namespace HotelProj.Services
             using var db = new HotelDbContext();
             bool isOcupied = db.Bookings.Any(b => b.RoomId == roomId && b.Status != BookingStatus.Cancelled && b.CheckIn < checkOut && b.CheckOut > checkIn);
             if (isOcupied)
-                throw new Exception("Ошибка: Номер занят на выбранные даты")
+                throw new Exception("Ошибка: Номер занят на выбранные даты");
             var room = db.Rooms.Find(roomId);
             int days = (checkOut - checkIn).Days;
             decimal total = days * room.PricePerNight;
